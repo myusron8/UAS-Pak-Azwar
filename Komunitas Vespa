@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kenali komunitas Vespa UIN Jakarta dan kegiatan yang kami jalani bersama.">
+  <title>Pespa UIN Jakarta — Komunitas Vespa Kampus</title>
+  <style>
+    :root {
+      --ink: #26372d;
+      --deep: #17271f;
+      --paper: #f2eee3;
+      --gold: #d7b777;
+      --muted: #667066;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a { color: inherit; }
+    .site-nav {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 8%;
+      color: #fff;
+    }
+    .logo {
+      color: #fff;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-dropdown { position: relative; }
+    .dropdown-toggle {
+      padding: 0;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .dropdown-toggle:hover, .dropdown-toggle:focus-visible { color: var(--gold); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      display: none;
+      min-width: 190px;
+      padding: 8px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 5px;
+      background: #17271f;
+      box-shadow: 0 12px 24px rgba(0,0,0,.2);
+    }
+    .nav-dropdown.open .dropdown-menu { display: grid; gap: 2px; }
+    .dropdown-menu a { padding: 9px 10px; border-radius: 3px; }
+    .dropdown-menu a:hover, .dropdown-menu a:focus-visible { color: var(--gold); background: rgba(255,255,255,.07); }
+    .nav-links a {
+      color: #fff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+
+    .hero {
+      display: flex;
+      min-height: 680px;
+      min-height: 100svh;
+      align-items: center;
+      padding: 120px 10% 70px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(16, 28, 24, .92), rgba(16, 28, 24, .36)),
+        url('pespa-uin-kampus.jpeg') center / cover;
+    }
+    .hero-content { max-width: 650px; }
+    .eyebrow { color: #a47d3c; letter-spacing: 2px; }
+    .hero .eyebrow { color: var(--gold); letter-spacing: 3px; }
+    h1 {
+      margin: 20px 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.04;
+    }
+    .hero p { max-width: 590px; color: #e4e5df; font-size: 17px; line-height: 1.8; }
+    .button {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 14px 22px;
+      border-radius: 3px;
+      color: #18251e;
+      background: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover, .button:focus-visible { background: #e5c98e; }
+
+    section { padding: 84px 10%; }
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about img { display: block; width: 100%; border-radius: 5px; }
+    .about h2, .section-title h2, .join h2 { margin: 12px 0 0; font-size: 34px; }
+    .about p { margin: 14px 0 0; color: var(--muted); line-height: 1.8; }
+    .about-details { padding-top: 12px; }
+    .about-details article { scroll-margin-top: 22px; margin-top: 22px; }
+    .about-details h3 { margin: 0 0 9px; font-size: 21px; }
+    .about-details p { margin-top: 8px; }
+    .about-details ul { margin: 8px 0 0; padding-left: 22px; color: var(--muted); line-height: 1.8; }
+    .org-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+    .dark { color: #fff; background: #192a21; }
+    .section-title { margin-bottom: 38px; text-align: center; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { padding: 24px; border: 1px solid rgba(255,255,255,.09); border-radius: 5px; background: #26392e; }
+    .card h3 { margin: 0 0 12px; color: #e0c18a; font-size: 19px; }
+    .card p { margin: 0; color: #d0d6ce; line-height: 1.7; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .gallery img { display: block; width: 100%; height: 300px; border-radius: 5px; object-fit: cover; }
+    .video-wrap { max-width: 850px; margin: 28px auto 0; }
+    .video-wrap h3 { margin: 0 0 12px; font-size: 20px; }
+    .video-wrap video { display: block; width: 100%; max-height: 520px; border-radius: 5px; background: #101510; }
+    .join { text-align: center; background: #d9c9a6; }
+    .join p { margin: 14px auto 0; line-height: 1.8; }
+    footer { padding: 30px 15px; color: #ddd; background: #122019; text-align: center; line-height: 1.8; }
+    footer strong { color: var(--gold); }
+    footer p { margin: 5px 0; }
+
+    @media (max-width: 700px) {
+      .site-nav { align-items: flex-start; padding: 18px 6%; }
+      .logo { font-size: 17px; }
+      .nav-links { justify-content: flex-end; gap: 10px 14px; }
+      .nav-links a { font-size: 11px; }
+      .hero { min-height: 680px; padding: 130px 7% 60px; }
+      section { padding: 68px 7%; }
+      .about, .cards { grid-template-columns: 1fr; }
+      .about { gap: 28px; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery img { height: 180px; }
+    }
+    @media (max-width: 420px) {
+      .site-nav { flex-direction: column; gap: 12px; }
+      .nav-links { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Navigasi utama">
+    <a class="logo" href="#home">PESPA <span>UIN</span></a>
+    <div class="nav-links">
+      <a href="#home">Beranda</a>
+      <div class="nav-dropdown">
+        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="about-menu">Tentang <span aria-hidden="true">⌄</span></button>
+        <div class="dropdown-menu" id="about-menu">
+          <a href="#profil">Profil lembaga</a>
+          <a href="#sejarah">Sejarah</a>
+          <a href="#visi-misi">Visi dan misi</a>
+          <a href="#tujuan">Tujuan</a>
+          <a href="#struktur">Struktur organisasi</a>
+        </div>
+      </div>
+      <a href="#activities">Kegiatan</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#join">Gabung</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <small class="eyebrow">KOMUNITAS VESPA UIN JAKARTA</small>
+      <h1>Satu Vespa,<br>banyak cerita.</h1>
+      <p>Berawal dari hobi yang sama, kami bertemu, saling belajar, lalu jalan bareng. Di Pespa, setiap perjalanan selalu punya cerita.</p>
+      <a class="button" href="#about">Kenali komunitas kami <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="about" id="profil">
+        <img src="pespa-uin-kegiatan.jpeg" alt="Rombongan Pespa mengikuti kegiatan bersama">
+        <div>
+          <small class="eyebrow">TENTANG KAMI</small>
+          <h2>Profil Pespa UIN Jakarta</h2>
+          <p>Pespa UIN Jakarta adalah komunitas kampus bagi mahasiswa dan pencinta Vespa yang ingin berkumpul, berbagi pengalaman, dan berkegiatan bersama. Kecintaan pada Vespa menjadi titik temu, sementara rasa kekeluargaan membuat anggotanya tetap terhubung.</p>
+          <p>Kegiatan komunitas mencakup pertemuan rutin, perjalanan bersama, berbagi pengetahuan seputar Vespa, dan kegiatan sosial.</p>
+        </div>
+      </div>
+      <div class="about-details">
+        <article id="sejarah">
+          <h3>Sejarah singkat</h3>
+          <p>Pespa tumbuh dari pertemanan mahasiswa UIN Jakarta yang memiliki minat pada Vespa. Dari kebiasaan berkumpul dan berkendara bersama, terbentuk ruang untuk saling mengenal, membantu, dan menjaga kebersamaan di lingkungan kampus.</p>
+        </article>
+        <article id="visi-misi">
+          <h3>Visi dan misi</h3>
+          <p><strong>Visi:</strong> Menjadi komunitas Vespa kampus yang akrab, aktif, dan bermanfaat bagi anggotanya maupun lingkungan sekitar.</p>
+          <p><strong>Misi:</strong></p>
+          <ul>
+            <li>Menjaga persaudaraan dan sikap saling menghargai antaranggota.</li>
+            <li>Mendorong kegiatan berkendara yang tertib dan bertanggung jawab.</li>
+            <li>Menjadi ruang berbagi pengetahuan dan pengalaman tentang Vespa.</li>
+            <li>Mengadakan kegiatan sosial bersama masyarakat.</li>
+          </ul>
+        </article>
+        <article id="tujuan">
+          <h3>Tujuan komunitas</h3>
+          <p>Menghubungkan mahasiswa dan pencinta Vespa, mengembangkan kegiatan positif di luar perkuliahan, serta menumbuhkan kepedulian dan kebersamaan melalui aktivitas komunitas.</p>
+        </article>
+        <article id="struktur">
+          <h3>Struktur organisasi</h3>
+          <p>Susunan kepengurusan dapat disesuaikan dengan periode yang sedang berjalan. Berikut kerangka jabatan yang umum digunakan:</p>
+          <ul class="org-list">
+            <li>Ketua</li>
+            <li>Wakil ketua</li>
+            <li>Sekretaris</li>
+            <li>Bendahara</li>
+            <li>Koordinator kegiatan</li>
+            <li>Koordinator anggota</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="dark" id="activities">
+      <div class="section-title">
+        <small class="eyebrow">KEGIATAN KAMI</small>
+        <h2>Ada saja alasan buat kumpul</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Kopdar</h3>
+          <p>Ketemu santai, ngobrol soal Vespa, dan berbagi kabar dengan teman-teman.</p>
+        </article>
+        <article class="card">
+          <h3>Jalan bareng</h3>
+          <p>Menjelajah tempat baru sambil menikmati perjalanan dan menjaga rombongan tetap kompak.</p>
+        </article>
+        <article class="card">
+          <h3>Kegiatan sosial</h3>
+          <p>Ikut kegiatan bersama dan berbagi dengan warga di sekitar kita.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-title">
+        <small class="eyebrow">SECUIL CERITA</small>
+        <h2>Galeri perjalanan</h2>
+      </div>
+      <div class="gallery">
+        <img src="pespa-uin-kampus.jpeg" alt="Anggota Pespa di depan kampus UIN Jakarta">
+        <img src="pespa-uin-touring.jpeg" alt="Anggota komunitas saat touring malam">
+        <img src="pespa-uin-kegiatan.jpeg" alt="Rombongan Pespa mengikuti kegiatan bersama">
+      </div>
+      <div class="video-wrap">
+        <h3>Suasana di jalan</h3>
+        <video controls preload="metadata" playsinline>
+          <source src="pespa-uin-video.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutaran video.
+        </video>
+      </div>
+    </section>
+
+    <section class="join" id="join">
+      <small class="eyebrow">MAU IKUT KUMPUL?</small>
+      <h2>Yuk, kenalan!</h2>
+      <p>Punya Vespa, suka riding, atau sekadar ingin tahu soal komunitas kami?<br>Silakan mampir dan ngobrol bareng.</p>
+      <a class="button" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Hubungi kami di Instagram <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>PESPA UIN JAKARTA</strong>
+    <p>Satu Vespa, banyak cerita.</p>
+    <p>© 2026 Pespa UIN Jakarta</p>
+  </footer>
+  <script>
+    const aboutDropdown = document.querySelector('.nav-dropdown');
+    const aboutToggle = document.querySelector('.dropdown-toggle');
+
+    aboutToggle.addEventListener('click', () => {
+      const isOpen = aboutDropdown.classList.toggle('open');
+      aboutToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!aboutDropdown.contains(event.target)) {
+        aboutDropdown.classList.remove('open');
+        aboutToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    aboutDropdown.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        aboutDropdown.classList.remove('open');
+        aboutToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
+
+
